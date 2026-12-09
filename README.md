@@ -1,5 +1,7 @@
 # unavi-cmc-pricing
 
+What would you really get if you sold your crypto? UNAVI Exit Reality Check prices the actual sale with the CoinMarketCap API.
+
 [![ci](https://github.com/ONLINE48HRS/unavi-cmc-pricing/actions/workflows/ci.yml/badge.svg)](https://github.com/ONLINE48HRS/unavi-cmc-pricing/actions/workflows/ci.yml)
 
 ## Build with CMC: API Hackathon, Round 2
@@ -17,6 +19,25 @@
 | Evidence of real calls | [`docs/evidence/`](docs/evidence/): a real request and its full response, with the SHA-256 hash. Every engine run writes the same record to `evidence/`; sample runs below give block numbers and credit counts. |
 | API feedback | [What the API made possible, and where it got in the way](#what-the-api-made-possible-and-where-it-got-in-the-way) |
 
+**What it looks like** (live, 9 Dec 2026; [unavi.ai/reality-check](https://unavi.ai/reality-check))
+
+![Reality check on the sample family: keep $1,849.90 of a $2,972.24 gain; GUMMY open with its 10/25/50% sales](docs/screenshots/reality-check-holdings.png)
+
+![Check any token: 10,000,000 TOOKER on Solana, a $1,340.34 loss growing to $1,374.09 after selling](docs/screenshots/check-any-token.png)
+
+**Where to look**
+
+| To check | Open |
+|---|---|
+| The engine for one token, end to end | [`src/check.ts`](src/check.ts) (`checkToken`, `checkListedCoin`) |
+| Pool model (Uniswap v2 / SushiSwap) and its router check | [`src/pool-model.ts`](src/pool-model.ts), [`scripts/validate-v2.ts`](scripts/validate-v2.ts) |
+| Solana and Uniswap v3 route quotes | [`src/jupiter.ts`](src/jupiter.ts), [`src/evm.ts`](src/evm.ts) |
+| CoinMarketCap calls, credits and response hashes | [`src/client.ts`](src/client.ts), [`src/dex.ts`](src/dex.ts), [`docs/evidence/`](docs/evidence/) |
+| Gain on screen vs after exit, on FIFO lots | [`src/lots.ts`](src/lots.ts), [`src/assess.ts`](src/assess.ts) |
+| Holder overhang, security, liquidity risk | [`src/overhang.ts`](src/overhang.ts), [`src/security.ts`](src/security.ts), [`src/assess.ts`](src/assess.ts) |
+| Tests (offline, invented fixtures; 33 pass) | [`test/`](test/) |
+| Runnable demos | [`demo/`](demo/) |
+
 **Judge quickstart**
 
 ```
@@ -26,6 +47,8 @@ npx tsx demo/check-token.ts ethereum 0x6982508145454Ce325dDbE47a25d4ec3d2311933 
 npx tsx scripts/validate-v2.ts                                   # formula vs. each protocol's router, one block
 npm test && npm run typecheck
 ```
+
+No key needed: the demos use CoinMarketCap's keyless public API and public Ethereum and Solana RPCs. Optional: `CMC_API_KEY`, `JUPITER_API_KEY`, `ETH_RPC_URL`, `SOLANA_RPC_URL`.
 
 ---
 
