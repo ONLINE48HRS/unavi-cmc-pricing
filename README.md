@@ -2,6 +2,31 @@
 
 [![ci](https://github.com/ONLINE48HRS/unavi-cmc-pricing/actions/workflows/ci.yml/badge.svg)](https://github.com/ONLINE48HRS/unavi-cmc-pricing/actions/workflows/ci.yml)
 
+## Build with CMC: API Hackathon, Round 2
+
+**UNAVI Exit Reality Check.** Your crypto gain on screen vs. what you would actually keep if you sold: exit proceeds for any wallet token, priced from CoinMarketCap pools and checked against the chain, on your own purchase lots.
+
+| | |
+|---|---|
+| Track | Markets and Trading Tools |
+| Live demo (no sign-up) | https://unavi.ai/reality-check (press "Try an example", or paste any Ethereum or Solana token address) |
+| What is new for this event | The liquidity reality check engine (`src/assess.ts`, `check.ts`, `dex.ts`, `evm.ts`, `jupiter.ts`, `lots.ts`, `overhang.ts`, `pool-model.ts`, `security.ts`, `solana.ts`) and its tests. The pricing module and UNAVI's private ledger predate the event. |
+| CMC endpoints | Listed in [CoinMarketCap endpoints used](#coinmarketcap-endpoints-used) |
+| Evidence of real calls | Every run writes each request and response, with a SHA-256 hash of the response, to `evidence/`; sample runs below give block numbers and credit counts. |
+| API feedback | [What the API made possible, and where it got in the way](#what-the-api-made-possible-and-where-it-got-in-the-way) |
+
+**Judge quickstart**
+
+```
+npm install
+npm run demo                                                     # keyless
+npx tsx demo/check-token.ts ethereum 0x6982508145454Ce325dDbE47a25d4ec3d2311933 5000000000 12000
+npx tsx scripts/validate-v2.ts                                   # formula vs. each protocol's router, one block
+npm test && npm run typecheck
+```
+
+---
+
 Prices the long tail of a crypto portfolio with the [CoinMarketCap API](https://coinmarketcap.com/api/).
 
 [UNAVI](https://unavi.ai) is a personal and family wealth terminal: bank accounts, brokers, exchanges and wallets in one reconciled ledger. Its crypto prices come from Binance spot markets, which cover the large coins well. A real wallet holds more than that: Solana memecoins, Cosmos tokens, small ERC-20s. Those used to show up as **unpriced**, which understates net worth.
