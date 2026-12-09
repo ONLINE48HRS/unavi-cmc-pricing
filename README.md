@@ -12,7 +12,7 @@
 | Live demo (no sign-up) | https://unavi.ai/reality-check (press "Try an example", or paste any Ethereum or Solana token address) |
 | What is new for this event | The liquidity reality check engine (`src/assess.ts`, `check.ts`, `dex.ts`, `evm.ts`, `jupiter.ts`, `lots.ts`, `overhang.ts`, `pool-model.ts`, `security.ts`, `solana.ts`) and its tests. The pricing module and UNAVI's private ledger predate the event. |
 | CMC endpoints | Listed in [CoinMarketCap endpoints used](#coinmarketcap-endpoints-used) |
-| Evidence of real calls | Every run writes each request and response, with a SHA-256 hash of the response, to `evidence/`; sample runs below give block numbers and credit counts. |
+| Evidence of real calls | [`docs/evidence/`](docs/evidence/): a real request and its full response, with the SHA-256 hash. Every engine run writes the same record to `evidence/`; sample runs below give block numbers and credit counts. |
 | API feedback | [What the API made possible, and where it got in the way](#what-the-api-made-possible-and-where-it-got-in-the-way) |
 
 **Judge quickstart**
