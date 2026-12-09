@@ -9,6 +9,7 @@
 | | |
 |---|---|
 | Track | Markets and Trading Tools |
+| DoraHacks BUIDL | https://dorahacks.io/build/53898 |
 | Demo video | https://youtu.be/IhPnraPc8Zw |
 | X post | https://x.com/channesimpson/status/2130786150537425135 |
 | Live demo (no sign-up) | https://unavi.ai/reality-check (open "Check any token", press an example, or paste any Ethereum or Solana token address) |
@@ -16,6 +17,16 @@
 | CMC endpoints | Listed in [CoinMarketCap endpoints used](#coinmarketcap-endpoints-used) |
 | Evidence of real calls | [`docs/evidence/`](docs/evidence/): a real request and its full response, with the SHA-256 hash. Every engine run writes the same record to `evidence/`; sample runs below give block numbers and credit counts. |
 | API feedback | [What the API made possible, and where it got in the way](#what-the-api-made-possible-and-where-it-got-in-the-way) |
+
+**Where to look**
+
+| Folder | What is in it |
+|---|---|
+| [`src/`](src/) | The engine. `check.ts` runs one token end to end; `assess.ts` builds the report; `dex.ts` (CMC DEX pools, price, security, holders), `client.ts` (CMC client, evidence, credits), `jupiter.ts` (Solana quotes), `evm.ts` (Ethereum reserves and QuoterV2), `pool-model.ts` (constant-product exit), `lots.ts` (FIFO gains), `overhang.ts` (top holders), `security.ts`, `prices.ts`/`resolve.ts`/`fill.ts` (pricing module) |
+| [`test/`](test/) | 33 offline tests with invented fixtures (`npm test`) |
+| [`demo/`](demo/) | `check-token.ts` (any token), `price-wallet.ts` (a wallet's long tail) |
+| [`scripts/validate-v2.ts`](scripts/validate-v2.ts) | The pool formula checked against each protocol's router at one block |
+| [`docs/evidence/`](docs/evidence/) | A real CMC request and its full response, with SHA-256 |
 
 **Judge quickstart**
 
