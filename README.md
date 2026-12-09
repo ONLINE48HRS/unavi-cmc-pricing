@@ -44,7 +44,8 @@ What would you really get if you sold your crypto? UNAVI Exit Reality Check pric
 ```
 npm install
 npm run demo                                                     # keyless
-npx tsx demo/check-token.ts ethereum 0x6982508145454Ce325dDbE47a25d4ec3d2311933 5000000000 12000
+npx tsx demo/check-token.ts ethereum 0x6982508145454Ce325dDbE47a25d4ec3d2311933 5000000000 12000   # 5bn PEPE, deep market
+npx tsx demo/check-token.ts solana 9EYScpiysGnEimnQPzazr7Jn9GVfxFYzgTEj85hV9L6U 10000000 2000   # 10m TOOKER, as in the video
 npx tsx scripts/validate-v2.ts                                   # formula vs. each protocol's router, one block
 npm test && npm run typecheck
 ```
@@ -103,7 +104,7 @@ CoinMarketCap: 10 calls, 10 credits
   - Pool model: reference difference, transfer tax, fee and price impact.
   - Route quote: reference difference and one route cost, because a router cannot separate fees from impact.
   - The parts always add up to mark minus proceeds exactly.
-- **Ledger:** marked gain and execution-adjusted gain on the same FIFO lots, for every slider size (10/25/50/100%).
+- **Ledger:** marked gain and execution-adjusted gain on the same FIFO lots, for every sale size (10/25/50/100%).
 - **Security** (`/v1/dex/security/detail`):
   - No record means "not checked", never safe: the exit is not assessed. A token whose 24-hour volume is known is still rated, and shown as indicative.
   - Only a reported honeypot sets proceeds to zero.
